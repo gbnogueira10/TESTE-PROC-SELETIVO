@@ -1,0 +1,31 @@
+<!-- ============ MODAL: ORDEM DE PRIORIDADE ============ -->
+<div class="modal fade hn-modal" id="modalPrioridade" tabindex="-1"
+     aria-labelledby="modalPrioridadeIndice" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content hn-modal__content">
+
+            <!-- Header: apenas a ordem da pergunta -->
+            <div class="modal-header hn-modal__header">
+                <span class="hn-modal__eyebrow" id="modalPrioridadeIndice">Tarefa 1 de 22</span>
+                <button type="button" class="btn-close hn-modal__close"
+                        data-bs-dismiss="modal" aria-label="Fechar"></button>
+            </div>
+
+            <!-- Body: pergunta + grade de números -->
+            <div class="modal-body hn-modal__body">
+                <h3 class="hn-modal__title" id="modalPrioridadeTitulo">—</h3>
+
+                <p class="hn-modal__instrucao">
+                    Escolha o número que representa a <strong>ordem em que você realizaria esta tarefa</strong>
+                    (1 = primeira, 22 = última).
+                </p>
+
+                <div class="hn-priority-grid" id="modalPrioridadeGrid" role="group"
+                     aria-label="Escolha a ordem de prioridade">
+                    <!-- Botões 1..22 injetados pelo JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

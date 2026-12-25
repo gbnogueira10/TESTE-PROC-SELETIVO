@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#223f5b">
+    <title>Teste Técnico · Recepcionista | Grupo Hinova</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='appbar.css') }}">
+    <link rel="stylesheet" href="https://cdn.lineicons.com/5.0/lineicons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <!-- Barra superior + progresso -->
+    <header class="hn-appbar">
+        <div class="hn-appbar__row">
+            <img class="hn-appbar__logo" src="{{ url_for('static', filename='img/logo-hinova.png') }}"
+                 alt="Grupo Hinova" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'Grupo Hinova'}))">
+            <div class="hn-appbar__title">
+                <span>Processo seletivo</span>
+                <strong>Recepcionista</strong>
+            </div>
+        </div>
+        <div class="hn-progress" id="progresso" hidden>
+            <div class="hn-progress__label">
+                <span id="progresso-etapa">Etapa 1 de 3</span>
+                <span id="progresso-nome">Identificação</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" id="progresso-barra" style="width: 0%"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="hn-main">
+        <form id="form-teste" novalidate autocomplete="off">
+
+            <!-- ============ INÍCIO ============ -->
+            <section class="hn-step is-active" id="inicio" data-step="inicio" data-title="Início">
+                <h1 class="hn-title">Teste técnico · Recepcionista</h1>
+                <p class="hn-lead">Leia as orientações, preencha os campos em amarelo e avance pelas etapas na ordem.</p>
+
+                <h2 class="hn-subtitle">Como funciona o teste</h2>
+                <dl class="hn-info">
+                    <div>
+                        <dt>Parte 1</dt>
+                        <dd>Priorização de tarefas. Numere as 22 tarefas de 1 a 22 na ordem em que as realizaria
+                            (1 = a primeira; 22 = a última) e justifique em uma frase o critério usado nas três
+                            primeiras e na última.</dd>
+                    </div>
+                    <div>
+                        <dt>Parte 2</dt>
+                        <dd>Resposta de e-mail. Leia a mensagem recebida e a agenda das salas e redija a resposta que enviaria.</dd>
+                    </div>
+                    <div>
+                        <dt>Tempo</dt>
+                        <dd>Tempo sugerido: 45 minutos no total (cerca de 20 minutos para a Parte 1 e 25 minutos
+                            para a Parte 2). Os horários de início e de término são registrados automaticamente.</dd>
+                    </div>
+                    <div>
+                        <dt>Preenchimento</dt>
+                        <dd>Preencha somente os campos amarelos. As demais informações são apenas para consulta.</dd>
+                    </div>
+                    <div>
+                        <dt>Condições</dt>
+                        <dd>Realize o teste individualmente, sem consultar outras pessoas ou ferramentas externas.
+                            Ao terminar, envie o teste e avise o(a) avaliador(a).</dd>
+                    </div>
+                </dl>
+
+                <div class="hn-actions">
+                    <button type="button" class="btn hn-btn hn-btn--primary" data-action="iniciar">
+                        Iniciar teste <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============ IDENTIFICAÇÃO ============ -->
+            <section class="hn-step" id="identificacao" data-step="identificacao" data-title="Identificação" hidden>
+                <h2 class="hn-title">Identificação</h2>
+                <p class="hn-lead">Preencha seus dados para começar.</p>
+
+                <div class="hn-fields">
+                    <div>
+                        <label for="nome" class="form-label">Nome completo</label>
+                        <input type="text" class="form-control hn-input" id="nome" name="nome"
+                               autocomplete="name" autocapitalize="words" required>
+                        <div class="invalid-feedback">Informe seu nome completo.</div>
+                    </div>
+
+                    <div>
+                        <label for="telefone" class="form-label">Telefone (WhatsApp)</label>
+                        <input type="tel" class="form-control hn-input" id="telefone" name="telefone"
+                               inputmode="tel" autocomplete="tel" placeholder="(31) 99999-9999"
+                               maxlength="15" required>
+                        <div class="invalid-feedback">Informe um telefone com DDD.</div>
+                    </div>
+
+                    <div>
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control hn-input" id="email" name="email"
+                               inputmode="email" autocomplete="email" autocapitalize="none" required>
+                        <div class="invalid-feedback">Informe um e-mail válido.</div>
+                    </div>
+
+
+
+                </div>
+
+                <div class="hn-actions">
+                    <button type="button" class="btn hn-btn hn-btn--ghost" data-action="voltar">Voltar</button>
+                    <button type="button" class="btn hn-btn hn-btn--primary" data-action="avancar">
+                        Continuar <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============ TESTE 1: PRIORIZAÇÃO ============ -->
+            <section class="hn-step" id="priorizacao" data-step="priorizacao" data-title="Priorização" hidden>
+                <h2 class="hn-title">Teste 1: Priorização</h2>
+
+                <div id="priorizacao-conteudo">
+
+                    <p class="hn-lead">
+                        Numere as 22 tarefas de <strong>1 a 22</strong> na ordem em que as realizaria
+                        (1 = a primeira; 22 = a última). Clique em uma tarefa para escolher sua prioridade.
+                        Ao final, justifique em uma frase o critério usado nas três primeiras e na última.
+                    </p>
+
+                    <!-- Tabela de tarefas -->
+                    <div class="hn-table-wrap">
+                        <table class="hn-table" id="tabelaPrioridade" aria-describedby="tabelaPrioridadeInfo">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="hn-table__col-tarefa">Tarefa</th>
+                                    <th scope="col" class="hn-table__col-ordem">Ordem de prioridade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaPrioridadeBody">
+                                <!-- Linhas injetadas pelo JS a partir de TAREFAS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                    <!-- Justificativas -->
+                    <h2 class="hn-subtitle">Justificativas</h2>
+                    <p class="hn-lead">
+                        Explique em uma frase o critério usado para as três primeiras tarefas, para a última
+                        e, por fim, um resumo geral dos critérios adotados.
+                    </p>
+
+                    <div class="hn-justificativas">
+
+                        <div class="hn-justificativa hn-justificativa--card">
+                            <div class="hn-justificativa__head">
+                                <span class="hn-justificativa__badge">1ª</span>
+                                <span class="hn-justificativa__label">Mais importante</span>
+                            </div>
+                            <p class="hn-justificativa__tarefa" id="just_1_tarefa">—</p>
+                            <label for="just_1" class="hn-justificativa__prompt">
+                                Por que você escolheu esta tarefa como a mais importante?
+                            </label>
+                            <textarea class="hn-input" id="just_1" name="just_1" rows="3"
+                                    placeholder="Descreva o critério..."></textarea>
+                        </div>
+
+                        <div class="hn-justificativa hn-justificativa--card">
+                            <div class="hn-justificativa__head">
+                                <span class="hn-justificativa__badge">2ª</span>
+                                <span class="hn-justificativa__label">Segunda mais importante</span>
+                            </div>
+                            <p class="hn-justificativa__tarefa" id="just_2_tarefa">—</p>
+                            <label for="just_2" class="hn-justificativa__prompt">
+                                Por que você escolheu esta tarefa como a segunda mais importante?
+                            </label>
+                            <textarea class="hn-input" id="just_2" name="just_2" rows="3"
+                                    placeholder="Descreva o critério..."></textarea>
+                        </div>
+
+                        <div class="hn-justificativa hn-justificativa--card">
+                            <div class="hn-justificativa__head">
+                                <span class="hn-justificativa__badge">3ª</span>
+                                <span class="hn-justificativa__label">Terceira mais importante</span>
+                            </div>
+                            <p class="hn-justificativa__tarefa" id="just_3_tarefa">—</p>
+                            <label for="just_3" class="hn-justificativa__prompt">
+                                Por que você escolheu esta tarefa como a terceira mais importante?
+                            </label>
+                            <textarea class="hn-input" id="just_3" name="just_3" rows="3"
+                                    placeholder="Descreva o critério..."></textarea>
+                        </div>
+
+                        <div class="hn-justificativa hn-justificativa--card hn-justificativa--full">
+                            <div class="hn-justificativa__head">
+                                <span class="hn-justificativa__badge hn-justificativa__badge--muted">22ª</span>
+                                <span class="hn-justificativa__label">Menos importante</span>
+                            </div>
+                            <p class="hn-justificativa__tarefa" id="just_ultima_tarefa">—</p>
+                            <label for="just_ultima" class="hn-justificativa__prompt">
+                                Por que você escolheu esta tarefa como a menos importante?
+                            </label>
+                            <textarea class="hn-input" id="just_ultima" name="just_ultima" rows="3"
+                                    placeholder="Descreva o critério..."></textarea>
+                        </div>
+
+                    </div>
+
+                    <!-- Conclusão geral -->
+                    <div class="hn-conclusao">
+                        <div class="hn-conclusao__head">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            <div>
+                                <h3 class="hn-conclusao__title">Conclusão</h3>
+                                <p class="hn-conclusao__subtitle">
+                                    Resuma a lógica geral das ordens escolhidas e os critérios que você utilizou para classificar as tarefas.
+                                </p>
+                            </div>
+                        </div>
+                        <label for="just_conclusao" class="visually-hidden">Justificativa geral</label>
+                        <textarea class="hn-input" id="just_conclusao" name="just_conclusao" rows="4"
+                                placeholder="Ex.: Priorizei primeiro as tarefas com impacto direto em pessoas (clientes, colaboradores) e prazo imediato; depois as que afetam a rotina da recepção; por último, as que podem ser reprogramadas sem prejuízo..."></textarea>
+                    </div>
+
+                    <!-- Campos ocultos que espelham o estado (úteis pro Supabase) -->
+                    <input type="hidden" name="prioridade_json" id="prioridade_json">
+                    <input type="hidden" name="prioridade_completa" id="prioridade_completa" value="0">
+                </div>
+
+                <div class="hn-actions">
+                    <button type="button" class="btn hn-btn hn-btn--ghost" data-action="voltar">Voltar</button>
+                    <button type="button" class="btn hn-btn hn-btn--primary" data-action="avancar">
+                        Continuar <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============ TESTE 2: E-MAIL ============ -->
+            <section class="hn-step" id="email-teste" data-step="email" data-title="E-mail" hidden>
+                <h2 class="hn-title">Teste 2: E-mail</h2>
+
+                <div id="email-conteudo">
+                    
+                    <div id="email-conteudo">
+
+                        <p class="hn-lead">
+                            Leia o e-mail recebido, consulte a agenda das salas e redija a resposta que você enviaria
+                            como recepcionista, preenchendo os campos em amarelo.
+                            Use linguagem profissional, clara e objetiva, com saudação e fechamento adequados.
+                        </p>
+
+                        <!-- ===== E-mail recebido ===== -->
+                        <div class="hn-email-card hn-email-card--recebido">
+                            <div class="hn-email-card__header">
+                                <span class="hn-email-card__tag">
+                                    <i class="fa-solid fa-envelope"></i> E-mail recebido
+                                </span>
+                                <span class="hn-email-card__time">Hoje, às 08h47</span>
+                            </div>
+
+                            <dl class="hn-email-meta">
+                                <div>
+                                    <dt>De</dt>
+                                    <dd>Gil Orlando <span class="hn-email-meta__role">(Diretor Comercial)</span></dd>
+                                </div>
+                                <div>
+                                    <dt>Para</dt>
+                                    <dd>Recepção</dd>
+                                </div>
+                                <div>
+                                    <dt>Assunto</dt>
+                                    <dd class="hn-email-meta__subject">
+                                        Reunião com cliente na quinta-feira: reserva de sala
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <div class="hn-email-body">
+                                <p>Bom dia,</p>
+
+                                <p>
+                                    Na próxima quinta-feira, às 14h, receberei representantes de um cliente para uma reunião.
+                                    Os participantes serão: Carlos Mendes, Fernanda Lopes, Rogério Alves e Patrícia Duarte.
+                                </p>
+
+                                <p>Preciso que você:</p>
+                                <ol>
+                                    <li>Reserve uma sala com TV, adequada ao número de participantes, das 13h30 às 16h;</li>
+                                    <li>Providencie o cadastro dos visitantes com antecedência, para agilizar a entrada;</li>
+                                    <li>Confirme se existe água e café disponíveis na sala;</li>
+                                    <li>Me avise assim que eles chegarem.</li>
+                                </ol>
+
+                                <p>
+                                    Peço que me confirme a reserva ainda hoje, informando qual sala ficará à nossa disposição.
+                                </p>
+
+                                <p class="hn-email-body__sign">
+                                    Obrigado,<br>
+                                    <strong>Gil Orlando</strong><br>
+                                    Diretor Comercial
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ===== Agenda das salas ===== -->
+                        <h2 class="hn-subtitle">Agenda das salas · Quinta-feira</h2>
+
+                        <div class="hn-table-wrap hn-agenda-wrap">
+                            <table class="hn-table hn-agenda-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Sala</th>
+                                        <th scope="col" class="hn-agenda-table__num">Lugares</th>
+                                        <th scope="col" class="hn-agenda-table__tv">TV</th>
+                                        <th scope="col">Ocupação</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Sala Ipê</strong></td>
+                                        <td class="hn-agenda-table__num">10</td>
+                                        <td class="hn-agenda-table__tv"><span class="hn-tag hn-tag--yes">Sim</span></td>
+                                        <td><span class="hn-status hn-status--partial">Ocupada apenas das 08h00 às 12h00</span> (Diretoria)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sala Cedro</strong></td>
+                                        <td class="hn-agenda-table__num">8</td>
+                                        <td class="hn-agenda-table__tv"><span class="hn-tag hn-tag--no">Não</span></td>
+                                        <td><span class="hn-status hn-status--busy">Ocupada das 15h00 às 17h00</span> (Reunião de TI)</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sala Angico</strong></td>
+                                        <td class="hn-agenda-table__num">4</td>
+                                        <td class="hn-agenda-table__tv"><span class="hn-tag hn-tag--yes">Sim</span></td>
+                                        <td><span class="hn-status hn-status--free">Livre o dia todo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sala Aroeira</strong></td>
+                                        <td class="hn-agenda-table__num">6</td>
+                                        <td class="hn-agenda-table__tv"><span class="hn-tag hn-tag--yes">Sim</span></td>
+                                        <td><span class="hn-status hn-status--free">Livre o dia todo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sala Jatobá</strong></td>
+                                        <td class="hn-agenda-table__num">5</td>
+                                        <td class="hn-agenda-table__tv"><span class="hn-tag hn-tag--no">Não</span></td>
+                                        <td><span class="hn-status hn-status--partial">Ocupada apenas das 08h00 às 12h00</span> (Treinamento do RH)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- ===== Resposta ===== -->
+                        <h2 class="hn-subtitle">Sua resposta</h2>
+                        <p class="hn-lead">
+                            Preencha os campos abaixo como se estivesse respondendo ao e-mail do Diretor Comercial.
+                            Os campos <strong>Para</strong> e <strong>Assunto</strong> já vêm preenchidos — ajuste se necessário.
+                        </p>
+
+                        <div class="hn-email-compose">
+
+                            <div class="hn-email-field">
+                                <label for="email_para" class="hn-email-field__label">Para</label>
+                                <input type="text" class="hn-input hn-email-field__input"
+                                    id="email_para" name="email_para"
+                                    value="Gil Orlando (Diretor Comercial)" required>
+                                <div class="invalid-feedback">Informe o destinatário.</div>
+                            </div>
+
+                            <div class="hn-email-field">
+                                <label for="email_cc" class="hn-email-field__label">Cc</label>
+                                <input type="text" class="hn-input hn-email-field__input"
+                                    id="email_cc" name="email_cc"
+                                    placeholder="Opcional">
+                            </div>
+
+                            <div class="hn-email-field">
+                                <label for="email_assunto" class="hn-email-field__label">Assunto</label>
+                                <input type="text" class="hn-input hn-email-field__input"
+                                    id="email_assunto" name="email_assunto"
+                                    value="Re: Reunião com cliente na quinta-feira: reserva de sala" required>
+                                <div class="invalid-feedback">Informe o assunto.</div>
+                            </div>
+
+                            <div class="hn-email-field">
+                                <label for="email_mensagem" class="hn-email-field__label">Mensagem</label>
+                                <textarea class="hn-input hn-email-field__textarea"
+                                        id="email_mensagem" name="email_mensagem"
+                                        rows="12" required
+                                        placeholder="Bom dia Sr. Gil,&#10;&#10;..."></textarea>
+                                <div class="invalid-feedback">Escreva a mensagem de resposta.</div>
+                            </div>
+
+                        </div>
+
+                        <!-- ===== Termo de aceite ===== -->
+                        <div class="hn-termo">
+                            <div class="hn-termo__head">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <div>
+                                    <h3 class="hn-termo__title">Termo de consentimento</h3>
+                                    <p class="hn-termo__subtitle">
+                                        Antes de enviar o teste, leia e confirme o termo abaixo.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="hn-termo__box">
+                                <p>
+                                    Declaro que realizei este teste <strong>individualmente</strong>, sem consultar outras pessoas
+                                    ou ferramentas externas, e que as respostas apresentadas são de minha autoria.
+                                </p>
+                                <p>
+                                    Autorizo o <strong>Grupo Hinova</strong> a utilizar os dados pessoais e as respostas fornecidas
+                                    neste teste exclusivamente para fins de avaliação no processo seletivo para a vaga de
+                                    <strong>Recepcionista</strong>, nos termos da Lei Geral de Proteção de Dados (LGPD).
+                                </p>
+                            </div>
+
+                            <div class="form-check hn-check hn-termo__check">
+                                <input class="form-check-input" type="checkbox" id="aceite" name="aceite">
+                                <label class="form-check-label" for="aceite">
+                                    Li e concordo com os termos acima. Estou ciente de que o teste será enviado somente após esta confirmação.
+                                </label>
+                                <div class="invalid-feedback">É necessário aceitar o termo para enviar o teste.</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="hn-actions">
+                    <button type="button" class="btn hn-btn hn-btn--ghost" data-action="voltar">Voltar</button>
+                    <button type="button" class="btn hn-btn hn-btn--primary" data-action="enviar">
+                        Enviar teste <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============ CONCLUSÃO ============ -->
+            <section class="hn-step" id="fim" data-step="fim" data-title="Concluído" hidden>
+                <div class="hn-done">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h2 class="hn-title">Teste enviado</h2>
+                    <p class="hn-lead">Avise o(a) avaliador(a) que você terminou.</p>
+                </div>
+            </section>
+
+            <!-- Controle de tempo (preenchidos pelo JS) -->
+            <input type="hidden" name="inicio_em" id="inicio_em">
+            <input type="hidden" name="fim_em" id="fim_em">
+        </form>
+    </main>
+
+    <!-- Modal de prioridade (fora do form) -->
+    {% include 'mdl_prioridade.html' %}
+
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
